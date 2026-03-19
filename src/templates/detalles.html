@@ -1,0 +1,20 @@
+{% extends "base.html" %} {% block title %} Detalles: {{ libro.titulo }} {%
+endblock %} {% block body %}
+<h1>Detalles del Libro</h1>
+
+<div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px">
+  <p><strong>Título:</strong> {{ libro.titulo }}</p>
+  <p><strong>Autor:</strong> {{ libro.autor }}</p>
+  <p><strong>Año de publicación:</strong> {{ libro.anio }}</p>
+
+  <p><strong>Descripción:</strong></p>
+  <p>
+    {% if libro.descripcion %} {{ libro.descripcion }} {% else %}
+    <i style="color: gray">Este libro no tiene una descripción cargada.</i>
+    {% endif %}
+  </p>
+</div>
+
+<br />
+<a href="{{ url_for('main.index') }}">⬅ Volver al listado</a>
+{% endblock %}

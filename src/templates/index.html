@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block title %} Inicio {% endblock %} {% block body
+%}
+<h1>📚 Mi Biblioteca</h1>
+
+<a href="{{ url_for('main.agregar') }}" class="btn-add"
+  >➕ Agregar nuevo libro</a
+>
+
+<form action="{{ url_for('main.buscar') }}" method="GET">
+  <input
+    type="text"
+    name="autor"
+    placeholder="Buscar por título o autor..."
+    value="{{ busqueda if busqueda else '' }}"
+  />
+  <button type="submit">Buscar</button>
+  <a href="{{ url_for('main.index') }}" style="align-self: center">Ver todos</a>
+</form>
+
+<h2>Listado de Libros</h2>
+
+{% if lista | length > 0 %}
+<ol>
+  {% for l in lista %}
+  <li>
+    <div>
+      <strong>{{ l.titulo }}</strong> <br />
+      <small>{{ l.autor }} ({{ l.anio }})</small>
+    </div>
+    <div>
+      <a href="{{ url_for('main.detalles', titulo=l.titulo) }}">Detalles</a>
+      <a
+        href="{{ url_for('main.eliminar', titulo=l.titulo) }}"
+        class="btn-delete"
+        onclick="return confirm('¿Eliminar este libro?');"
+        >Eliminar</a
+      >
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p>No se encontraron resultados.</p>
+{% endif %} {% endblock %}
